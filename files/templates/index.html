@@ -161,4 +161,95 @@
     <div class="container">
         <h1>AGP - Flight Tracker 2.5</h1>
         <h2>Tickets (Since {{ oldest_date }})</h2>
-        <div class="form
+
+        <!-- Add Ticket Form -->
+        <div class="form-container">
+            <h3>Add New Ticket</h3>
+            <form method="POST" action="/">
+                <input type="text" name="airline" placeholder="Airline" required>
+                <input type="text" name="date" placeholder="Date (DD-MM-YYYY)" required>
+                <input type="text" name="route" placeholder="Route (e.g., JFK-LGW)" required>
+                <select name="class" required>
+                    <option value="">Select Class</option>
+                    <option value="First">First</option>
+                    <option value="Business">Business</option>
+                    <option value="Economy">Economy</option>
+                </select>
+                <input type="text" name="seat_allocated" placeholder="Seat Allocated">
+                <input type="text" name="other_data" placeholder="Other Data">
+                <input type="submit" value="Add Ticket">
+            </form>
+        </div>
+
+        <!-- Edit/Delete Ticket Section -->
+        <div class="form-container">
+            <h3>Edit or Delete Ticket</h3>
+            <label for="ticket-id">Enter Ticket ID:</label>
+            <input type="number" id="ticket-id" placeholder="Ticket ID">
+            <span id="ticket-error"></span>
+
+            <div id="action-form" class="action-form" style="display: none;">
+                <form method="POST" action="/">
+                    <input type="hidden" id="edit-id" name="edit_id">
+                    <input type="text" id="edit-airline" name="airline" placeholder="Airline" required>
+                    <input type="text" id="edit-date" name="date" placeholder="Date (DD-MM-YYYY)" required>
+                    <input type="text" id="edit-route" name="route" placeholder="Route (e.g., JFK-LGW)" required>
+                    <select id="edit-class" name="class" required>
+                        <option value="">Select Class</option>
+                        <option value="First">First</option>
+                        <option value="Business">Business</option>
+                        <option value="Economy">Economy</option>
+                    </select>
+                    <input type="text" id="edit-seat" name="seat_allocated" placeholder="Seat Allocated">
+                    <input type="text" id="edit-other" name="other_data" placeholder="Other Data">
+                    <input type="submit" value="Update Ticket">
+                </form>
+                <form method="POST" action="/" style="display: inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" id="delete-id" name="delete_id">
+                    <button type="submit" onclick="document.getElementById('delete-id').value = document.getElementById('edit-id').value; return confirm('Are you sure you want to delete this ticket?');">Delete Ticket</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tickets Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Airline</th>
+                    <th>Date</th>
+                    <th>Route</th>
+                    <th>Class</th>
+                    <th>KM Travelled</th>
+                    <th>Seat</th>
+                    <th>Other Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td>{{ ticket[0] }}</td>
+                    <td>{{ ticket[1] }}</td>
+                    <td>{{ ticket[2] }}</td>
+                    <td>{{ ticket[3] }}</td>
+                    <td>{{ ticket[4] }}</td>
+                    <td>{{ ticket[5] }}</td>
+                    <td>{{ ticket[6] }}</td>
+                    <td>{{ ticket[7] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Totals Section -->
+        <div class="totals">
+            <h3>Distance Totals by Class</h3>
+            <p><strong>First Class:</strong> {{ totals['First'] }} km</p>
+            <p><strong>Business Class:</strong> {{ totals['Business'] }} km</p>
+            <p><strong>Economy Class:</strong> {{ totals['Economy'] }} km</p>
+            <p><strong>Total:</strong> {{ totals['First'] + totals['Business'] + totals['Economy'] }} km</p>
+        </div>
+    </div>
+</body>
+</html>
